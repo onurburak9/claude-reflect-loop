@@ -33,15 +33,19 @@ decision-rich ones use a stronger model (configurable).
 ## Install
 
 ```bash
-# 1. Add this repo as a plugin marketplace (replace with your fork's URL)
-claude plugin marketplace add <your-github-username>/claude-reflect-loop
+# 1. Add this repo as a plugin marketplace
+claude plugin marketplace add onurburak9/claude-reflect-loop
 
 # 2. Install the plugin
 claude plugin install reflect-loop-capture@reflect-loop
 
 # 3. Configure your vault (interactive) — run from a clone of this repo
-./setup.sh
+git clone https://github.com/onurburak9/claude-reflect-loop
+cd claude-reflect-loop && ./setup.sh
 ```
+
+> Using your own fork instead? Swap `onurburak9` for your GitHub username in the
+> `marketplace add` and `git clone` commands above.
 
 `setup.sh` writes your machine-specific config to `~/.config/reflect-loop/config.sh`
 (outside the plugin, so `claude plugin update` never overwrites it). Only your **vault path**
