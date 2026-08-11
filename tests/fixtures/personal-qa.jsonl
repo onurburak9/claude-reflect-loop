@@ -1,0 +1,6 @@
+{"type":"summary","summary":"Discussion about database index types"}
+{"type":"user","message":"Quick question: when would a hash index beat a B-tree index in Postgres, and why doesn't Postgres use hash indexes by default?"}
+{"type":"assistant","message":"Hash indexes only support equality (=) lookups and are O(1) for those, so they can beat B-trees for pure equality on large tables. Postgres defaults to B-tree because B-trees also support range queries, ordering, and sorting, and until PG10 hash indexes weren't WAL-logged (crash-unsafe). So B-tree is the safe general default."}
+{"type":"user","message":"So the tradeoff is versatility vs a small equality-lookup speedup. What about memory/size?"}
+{"type":"assistant","message":"Right. Hash indexes can be smaller for long keys since they store a 32-bit hash rather than the full key, but they can't be used for ORDER BY, range scans, or multicolumn prefix matching. In practice the versatility of B-tree almost always wins unless you have a proven equality-only hot path on a large table."}
+{"type":"user","message":"Got it, that clears up why I never see hash indexes in the wild. Thanks."}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "reflect-loop-capture",
+  "version": "1.0.0",
+  "description": "Automatically capture every Claude Code session into an Obsidian vault as a high-signal, summary-only note (Work vs Personal), with a per-folder ledger. Durable SessionEnd hook; classifies + size-routes the summarizer model.",
+  "keywords": ["obsidian", "session", "capture", "hooks", "journal", "interview-prep"],
+  "author": {
+    "name": "Onur Burak YILDIRIM",
+    "url": "https://github.com/onurburak9"
+  }
+}

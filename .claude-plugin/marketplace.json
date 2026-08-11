@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "reflect-loop",
+  "owner": {
+    "name": "Onur Burak YILDIRIM",
+    "url": "https://github.com/onurburak9"
+  },
+  "metadata": {
+    "description": "Automatic Claude Code session capture into an Obsidian vault (Work/Personal), summary-only notes with per-folder indexes."
+  },
+  "plugins": [
+    {
+      "name": "reflect-loop-capture",
+      "source": "./",
+      "description": "Capture every Claude Code session into an Obsidian vault (Work/Personal) at SessionEnd."
+    }
+  ]
+}
